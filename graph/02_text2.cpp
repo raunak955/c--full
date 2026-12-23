@@ -21,7 +21,7 @@ class graph {
   }
 
  // bfs traversal
- void bfs(){
+ void bfs(){ // tc- 0(V + E)
   queue<int> q;
   vector<bool> vis(v, false);
 
@@ -29,12 +29,12 @@ class graph {
   vis[0] = true;
 
   while(q.size() > 0){
-    int u = q.front();
+    int u = q.front(); // u-v
     q.pop();
 
     cout<< u <<" ";
 
-    for(int v : l[u]){
+    for(int v : l[u]){  // v -> immediate neigh
       if(!vis[v]){
         vis[v] = true;
         q.push(v);
@@ -42,6 +42,32 @@ class graph {
     }
   }
     cout<< endl;
+ }
+
+ //DFS Traversal
+ void dfsHelper(int u, vector<bool> &vis){ // tc- 0(V+E))
+  cout<< u << " ";
+  vis[u] = true;
+
+  for(int v: l[u]){
+    if(!vis[v]){
+      dfsHelper(v, vis);
+    }
+  }
+ }
+
+ void dfs(){
+  int src = 0;
+  vector<bool> vis(v, false);
+
+  // for(int i=0;i<v;i++){   // ye wala loop jb discoonected graph rhega tb use krna hai
+  //   if(!vis[i]){
+  //    dfsHelper(i, vis);
+  //   }
+  // }
+  
+    dfsHelper(src, vis);
+  cout<<endl;
  }
 };
 
@@ -51,9 +77,12 @@ int main(){
     g.addEdge(0,1);
     g.addEdge(1,2);
     g.addEdge(1,3);
-    g.addEdge(2,3);
    g.addEdge(2,4);
-  
+
+   cout<< "dfs : ";
+   g.dfs();
+
+   cout<< "bfs : ";
    g.bfs();
   return 0;
 }

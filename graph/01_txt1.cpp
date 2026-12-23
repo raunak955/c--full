@@ -19,8 +19,14 @@ class graph {
     l[v].push_back(u);
   }
 
-  void printList(){
-
+  void printAdjList(){
+     for(int i=0;i<v;i++){
+      cout<< i<< " : ";
+      for(int neigh : l[i]){
+        cout<< neigh << " ";
+      }
+      cout<<endl;
+     }
   }
 };
 
@@ -33,6 +39,6 @@ int main(){
     g.addEdge(2,3);
    g.addEdge(2,4);
   
-   g.printList();
+   g.printAdjList();
   return 0;
 }
